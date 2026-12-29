@@ -1,0 +1,40 @@
+#pragma code_page(65001)
+#include <winver.h>
+#include "../version.h"
+1 VERSIONINFO
+FILEVERSION NOTCH_CHINESE_VERSION_MAJOR,NOTCH_CHINESE_VERSION_MINOR,NOTCH_CHINESE_VERSION_PATCH,0
+PRODUCTVERSION NOTCH_CHINESE_VERSION_MAJOR,NOTCH_CHINESE_VERSION_MINOR,NOTCH_CHINESE_VERSION_PATCH,0
+FILEOS VOS_NT_WINDOWS32
+#ifdef NOTCH_CHINESE_LAUNCHER
+FILETYPE VFT_APP
+#else
+FILETYPE VFT_DLL
+#endif
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "ProductName", "Notch 中文显示补丁\0"
+      VALUE "FileVersion", NOTCH_CHINESE_VERSION
+      VALUE "ProductVersion", NOTCH_CHINESE_VERSION
+#ifdef NOTCH_CHINESE_LAUNCHER
+      VALUE "FileDescription", "Notch 中文版启动器\0"
+      VALUE "OriginalFilename", "NotchChineseLauncher.exe\0"
+#elif defined(NOTCH_CHINESE_INSTALLER_SUPPORT)
+      VALUE "FileDescription", "Notch 中文安装器支持库\0"
+      VALUE "OriginalFilename", "installer-support.dll\0"
+#elif defined(NOTCH_CHINESE_CAPTURE)
+      VALUE "FileDescription", "Notch 只读显示诊断（不交付）\0"
+      VALUE "OriginalFilename", "NotchChineseProbe.dll\0"
+#else
+      VALUE "FileDescription", "Notch 中文显示运行库\0"
+      VALUE "OriginalFilename", "NotchChineseRuntime.dll\0"
+#endif
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END

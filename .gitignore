@@ -1,0 +1,14 @@
+/build/
+/logs/
+/dist/*
+!/dist/.gitkeep
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+__pycache__/
+*.pyc
+
